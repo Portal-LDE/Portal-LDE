@@ -1,0 +1,50 @@
+# ===== Geral =====
+.DS_Store
+Thumbs.db
+*.log
+*.swp
+
+# ===== Segredos e ambiente =====
+.env
+.env.*
+!.env.example
+
+# ===== IDEs =====
+.vs/
+.vscode/*
+!.vscode/extensions.json
+!.vscode/settings.json
+.idea/
+*.user
+*.suo
+
+# ===== .NET =====
+[Bb]in/
+[Oo]bj/
+[Dd]ebug/
+[Rr]elease/
+TestResults/
+*.nupkg
+*.dll
+*.pdb
+.dotnet/
+appsettings.*.local.json
+secrets.json
+
+# ===== Node / Next.js =====
+node_modules/
+.next/
+out/
+build/
+coverage/
+.vercel/
+*.tsbuildinfo
+next-env.d.ts
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# ===== Docker / dados locais =====
+pgdata/
+.docker/

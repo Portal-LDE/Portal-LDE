@@ -1,0 +1,12 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/PortalLDE.Domain/PortalLDE.Domain.csproj" />
+    <Project Path="src/PortalLDE.Infrastructure/PortalLDE.Infrastructure.csproj" />
+  </Folder>
+  <Folder Name="/src/PortalLDE.API/">
+    <Project Path="src/PortalLDE.API/PortalLDE.Api.csproj" />
+  </Folder>
+  <Folder Name="/test/">
+    <Project Path="test/PortalLDE.Test/PortalLDE.Test.csproj" />
+  </Folder>
+</Solution>
