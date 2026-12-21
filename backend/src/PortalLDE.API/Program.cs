@@ -1,7 +1,8 @@
 using Microsoft.AspNetCore.Identity;
-using PortalLDE.Infrastructure.Data;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.Diagnostics.HealthChecks;
 using PortalLDE.Api.Handlers;
+using PortalLDE.Infrastructure.Data;
 using PortalLDE.Infrastructure.Data.Entities;
 using Scalar.AspNetCore;
 using Serilog;
@@ -19,13 +20,22 @@ builder.Host.UseSerilog((context, services, config) => config
 builder.Services.AddSingleton(TimeProvider.System);
 
 //CORS
+var corsOrigins = builder.Configuration.GetSection("Cors:Origins").Get<string[]>() ?? [];
+if (corsOrigins.Length == 0 && builder.Environment.IsDevelopment())
+{
+    corsOrigins = ["http://localhost:3000", "http://localhost:5173"];
+}
+
 builder.Services.AddCors(options =>
 {
     options.AddPolicy("Frontend", policy =>
     {
-        policy.WithOrigins("http://localhost:3000", "http://localhost:5173")
-            .AllowAnyHeader()
-            .AllowAnyMethod();
+        if (corsOrigins.Length > 0)
+        {
+            policy.WithOrigins(corsOrigins)
+                .AllowAnyHeader()
+                .AllowAnyMethod();
+        }
     });
 });
 
@@ -58,7 +68,14 @@ if (!string.IsNullOrWhiteSpace(databaseUrl) &&
 builder.Services.AddDbContext<AppDbContext>(options =>
     options.UseNpgsql(
         connectionString,
-        npgsql => npgsql.MigrationsAssembly(typeof(AppDbContext).Assembly.FullName)));
+        npgsql =>
+        {
+            npgsql.MigrationsAssembly(typeof(AppDbContext).Assembly.FullName);
+            npgsql.EnableRetryOnFailure(
+                maxRetryCount: 5,
+                maxRetryDelay: TimeSpan.FromSeconds(10),
+                errorCodesToAdd: null);
+        }));
 
 
 // Regras do sistema de autenticação
@@ -77,17 +94,36 @@ builder.Services
 builder.Services.AddExceptionHandler<GlobalExceptionHandler>();
 builder.Services.AddProblemDetails();
 
-builder.Services.AddHealthChecks();
+builder.Services.AddHealthChecks()
+    .AddCheck<DatabaseHealthCheck>("database");
 
 var app = builder.Build();
 
 // Configure the HTTP request pipeline.
-if (app.Environment.IsDevelopment())
+if (app.Environment.IsStaging())
+{
+    using var scope = app.Services.CreateScope();
+    var services = scope.ServiceProvider;
+    try
+    {
+        var db = services.GetRequiredService<AppDbContext>();
+        Log.Information("Aplicando migrations no banco de dados (ambiente Staging)...");
+        await db.Database.MigrateAsync();
+        Log.Information("Migrations aplicadas com sucesso. Executando DbSeeder...");
+        await DbSeeder.SeedAsync(services);
+        Log.Information("DbSeeder concluído com sucesso.");
+    }
+    catch (Exception ex)
+    {
+        Log.Fatal(ex, "Erro ao aplicar migrations ou executar seed no ambiente Staging.");
+        throw;
+    }
+}
+
+if (app.Environment.IsDevelopment() || app.Environment.IsStaging())
 {
     app.MapScalarApiReference();
     app.MapOpenApi();
-    
-    
 }
 app.UseExceptionHandler();
 app.UseCors("Frontend");
@@ -125,4 +161,24 @@ app.Run();
 record WeatherForecast(DateOnly Date, int TemperatureC, string? Summary)
 {
     public int TemperatureF => 32 + (int)(TemperatureC / 0.5556);
+}
+
+sealed class DatabaseHealthCheck(AppDbContext dbContext) : IHealthCheck
+{
+    public async Task<HealthCheckResult> CheckHealthAsync(
+        HealthCheckContext context,
+        CancellationToken cancellationToken = default)
+    {
+        try
+        {
+            var canConnect = await dbContext.Database.CanConnectAsync(cancellationToken);
+            return canConnect
+                ? HealthCheckResult.Healthy("Database connection succeeded.")
+                : HealthCheckResult.Unhealthy("Database connection failed.");
+        }
+        catch (Exception ex)
+        {
+            return HealthCheckResult.Unhealthy("Database connection failed.", ex);
+        }
+    }
 }

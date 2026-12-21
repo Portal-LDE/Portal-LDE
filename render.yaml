@@ -12,7 +12,19 @@ services:
     envVars:
       - key: ASPNETCORE_ENVIRONMENT
         value: Staging
+      - key: PORT
+        value: "8080"
       - key: ASPNETCORE_URLS
         value: http://+:8080
       - key: ConnectionStrings__Default
+        sync: false
+      - key: SEED_ADMIN_EMAIL
+        sync: false
+      - key: SEED_ADMIN_PASSWORD
+        sync: false
+      - key: SEED_ADMIN_NAME
+        sync: false
+      - key: SEED_ADMIN_CPF
+        sync: false
+      - key: Cors__Origins__0
         sync: false
