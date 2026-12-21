@@ -1,8 +1,8 @@
 using Microsoft.AspNetCore.Identity;
-using PortalLDE.Domain.Entities;
 using PortalLDE.Infrastructure.Data;
 using Microsoft.EntityFrameworkCore;
 using PortalLDE.Api.Handlers;
+using PortalLDE.Infrastructure.Entities;
 using Scalar.AspNetCore;
 using Serilog;
 
@@ -44,7 +44,7 @@ builder.Services.AddDbContext<AppDbContext>(options =>
 
 // Regras do sistema de autenticação
 builder.Services
-    .AddIdentity<ApplicationUser, IdentityRole<Guid>>(options =>
+    .AddIdentity<ApplicationUserEntity, IdentityRole<Guid>>(options =>
     {
         options.Password.RequiredLength = 8;
         options.Lockout.MaxFailedAccessAttempts = 5;
