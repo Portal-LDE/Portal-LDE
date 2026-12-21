@@ -10,6 +10,7 @@ public class AppDbContext : IdentityDbContext<ApplicationUserEntity, IdentityRol
 {
     public AppDbContext (DbContextOptions<AppDbContext> options) : base(options){}
     
+    public DbSet<AuditLogEntity> AuditLogs { get; set; }
     public DbSet<ApplicationUserEntity> ApplicationUsers { get; set; }
     protected override void OnModelCreating(ModelBuilder builder)
     {

@@ -16,6 +16,7 @@ builder.Host.UseSerilog((context, services, config) => config
     .WriteTo.Console()
     .WriteTo.File("logs/api-.log", rollingInterval: RollingInterval.Day));
 
+builder.Services.AddSingleton(TimeProvider.System);
 
 //CORS
 builder.Services.AddCors(options =>

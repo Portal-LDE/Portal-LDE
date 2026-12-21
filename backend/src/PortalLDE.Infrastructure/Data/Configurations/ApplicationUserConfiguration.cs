@@ -1,6 +1,5 @@
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
-using PortalLDE.Domain.Enums;
 using PortalLDE.Infrastructure.Entities;
 
 namespace PortalLDE.Infrastructure.Data.Configurations;
@@ -10,7 +9,7 @@ public class ApplicationUserConfiguration : IEntityTypeConfiguration<Application
     public void Configure(EntityTypeBuilder<ApplicationUserEntity> builder)
     {
         builder.Property(u => u.Name)
-            .HasColumnName("nome")
+            .HasColumnName("name")
             .HasMaxLength(150)
             .IsRequired();
 
@@ -23,11 +22,11 @@ public class ApplicationUserConfiguration : IEntityTypeConfiguration<Application
             .IsUnique();
 
         builder.Property(u => u.PhoneNumber)
-            .HasColumnName("telefone")
+            .HasColumnName("phone")
             .HasMaxLength(20);
 
         builder.Property(u => u.BirthDate)
-            .HasColumnName("data_nascimento");
+            .HasColumnName("birth_date");
 
         builder.Property(u => u.Status)
             .HasColumnName("status")
@@ -36,7 +35,7 @@ public class ApplicationUserConfiguration : IEntityTypeConfiguration<Application
             .IsRequired();
 
         builder.Property(u => u.LastLoginAt)
-            .HasColumnName("ultimo_login_em");
+            .HasColumnName("last_login_at");
 
         builder.Property(u => u.AvatarUrl)
             .HasColumnName("avatar_url")
@@ -44,13 +43,11 @@ public class ApplicationUserConfiguration : IEntityTypeConfiguration<Application
 
         builder.Property(u => u.CreatedAt)
             .HasColumnName("created_at")
-            .HasDefaultValueSql("now()")
-            .ValueGeneratedOnAdd();
+            .IsRequired();
 
         builder.Property(u => u.UpdatedAt)
             .HasColumnName("updated_at")
-            .HasDefaultValueSql("now()")
-            .ValueGeneratedOnAdd();
+            .IsRequired();
 
         builder.Property(u => u.CreatedBy)
             .HasColumnName("created_by");
