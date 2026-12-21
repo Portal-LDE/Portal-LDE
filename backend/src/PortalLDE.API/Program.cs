@@ -2,7 +2,7 @@ using Microsoft.AspNetCore.Identity;
 using PortalLDE.Infrastructure.Data;
 using Microsoft.EntityFrameworkCore;
 using PortalLDE.Api.Handlers;
-using PortalLDE.Infrastructure.Entities;
+using PortalLDE.Infrastructure.Data.Entities;
 using Scalar.AspNetCore;
 using Serilog;
 

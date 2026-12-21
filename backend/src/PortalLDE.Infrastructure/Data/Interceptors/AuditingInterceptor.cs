@@ -1,6 +1,6 @@
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Diagnostics;
-using PortalLDE.Infrastructure.Entities;
+using PortalLDE.Infrastructure.Data.Entities;
 
 namespace PortalLDE.Infrastructure.Data.Interceptors;
 

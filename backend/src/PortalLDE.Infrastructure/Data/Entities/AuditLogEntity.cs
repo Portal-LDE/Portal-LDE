@@ -1,6 +1,6 @@
 using PortalLDE.Domain.Enums;
 
-namespace PortalLDE.Infrastructure.Entities;
+namespace PortalLDE.Infrastructure.Data.Entities;
 
 public class AuditLogEntity
 {

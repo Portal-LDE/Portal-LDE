@@ -4,7 +4,7 @@ using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Logging;
 using PortalLDE.Domain.Constants;
 using PortalLDE.Domain.Enums;
-using PortalLDE.Infrastructure.Entities;
+using PortalLDE.Infrastructure.Data.Entities;
 
 namespace PortalLDE.Infrastructure.Data;
 

@@ -1,6 +1,7 @@
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
-using PortalLDE.Infrastructure.Entities;
+using PortalLDE.Infrastructure.Data.Entities;
+
 
 namespace PortalLDE.Infrastructure.Data.Configurations;
 

@@ -1,7 +1,7 @@
 using Microsoft.AspNetCore.Identity;
 using PortalLDE.Domain.Enums;
 
-namespace PortalLDE.Infrastructure.Entities;
+namespace PortalLDE.Infrastructure.Data.Entities;
 
 public class ApplicationUserEntity : IdentityUser<Guid>
 {
