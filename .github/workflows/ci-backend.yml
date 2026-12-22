@@ -1,6 +1,8 @@
 name: CI Back-end
 
 on:
+  push: 
+    branches: [ main ]
   pull_request:
     branches: [ main ]
 
